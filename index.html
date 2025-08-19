@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hj01857655 - Full Stack Developer</title>
+    <meta name="description" content="hj01857655 - 专注于前端开发、Rust系统编程和跨平台桌面应用开发的全栈工程师">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2196F3;
+            --secondary-color: #FF6B35;
+            --accent-color: #4CAF50;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.8;
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--bg-color);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .tech-category {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tech-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .tech-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .project-card {
+            background: var(--bg-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-tech {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .project-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-features li {
+            padding: 0.3rem 0;
+            color: var(--text-light);
+        }
+        
+        .project-features li::before {
+            content: '✨';
+            margin-right: 0.5rem;
+        }
+        
+        .project-link {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .project-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tech-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">hj01857655</h1>
+                <p class="hero-subtitle">🚀 Full Stack Developer</p>
+                <p class="hero-description">
+                    专注于前端开发、Rust系统编程和跨平台桌面应用开发<br>
+                    来自长沙，就职于猪八戒网络科技有限公司
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#tech" class="nav-link">技术栈</a>
+                <a href="#projects" class="nav-link">项目展示</a>
+                <a href="#contact" class="nav-link">联系方式</a>
+                <a href="https://github.com/hj01857655" class="nav-link" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="tech">
+        <div class="container">
+            <h2 class="section-title">🛠️ 技术栈</h2>
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h3>🎨 前端开发</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Vue.js 3</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">Vite</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h3>🦀 系统编程</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Rust</span>
+                        <span class="tech-tag">Tauri</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Serde</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h3>🎭 UI框架</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Ant Design</span>
+                        <span class="tech-tag">Layui</span>
+                        <span class="tech-tag">Element UI</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category">
+                    <h3>🔧 开发工具</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">VS Code</span>
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Cargo</span>
+                        <span class="tech-tag">Chrome DevTools</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title">🚀 精选项目</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">📧 XMail - 邮件管理系统</h3>
+                        <p class="project-tech">Rust + Tauri + Vue.js 3 + SQLite</p>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            现代化跨平台桌面邮件管理应用，基于 Tauri 框架构建
+                        </p>
+                        <ul class="project-features">
+                            <li>跨平台支持 (Windows/macOS/Linux)</li>
+                            <li>Rust 后端高性能处理</li>
+                            <li>Vue.js 响应式用户界面</li>
+                            <li>实时统计和强大搜索功能</li>
+                        </ul>
+                        <a href="https://github.com/hj01857655/XMail" class="project-link" target="_blank">查看项目</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">🔐 Augment Token Manager</h3>
+                        <p class="project-tech">Rust + Tauri 2.0 + Vue 3 + OAuth 2.0</p>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            高性能的 Augment Code 访问令牌管理工具
+                        </p>
+                        <ul class="project-features">
+                            <li>PKCE OAuth 2.0 安全认证</li>
+                            <li>本地加密存储管理</li>
+                            <li>实时状态检查和余额监控</li>
+                            <li>HTTP连接池性能优化</li>
+                        </ul>
+                        <a href="https://github.com/hj01857655/augment-token-mng" class="project-link" target="_blank">查看项目</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">🔧 ScriptCat 脚本集合</h3>
+                        <p class="project-tech">JavaScript + Browser APIs</p>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            浏览器自动化脚本集合，提升日常工作效率
+                        </p>
+                        <ul class="project-features">
+                            <li>用户界面自动化</li>
+                            <li>网页数据抓取工具</li>
+                            <li>浏览器扩展开发</li>
+                            <li>自定义用户脚本</li>
+                        </ul>
+                        <a href="https://github.com/hj01857655/ScriptCat" class="project-link" target="_blank">查看项目</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">📞 联系方式</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <h3>邮箱</h3>
+                    <a href="mailto:1292548381@qq.com" class="contact-link">1292548381@qq.com</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🐙</div>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/hj01857655" class="contact-link" target="_blank">@hj01857655</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🏢</div>
+                    <h3>公司</h3>
+                    <p class="contact-link">猪八戒网络科技有限公司</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <h3>位置</h3>
+                    <p class="contact-link">长沙, 中国</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 hj01857655. 用 ❤️ 和 ☕ 制作</p>
+            <p>专注于创造有价值的软件产品</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
